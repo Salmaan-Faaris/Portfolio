@@ -2,8 +2,11 @@ import { motion } from 'framer-motion';
 import { FiArrowDown, FiGithub, FiMail } from 'react-icons/fi';
 import { FaLinkedinIn } from 'react-icons/fa';
 import ScrollReveal from './ScrollReveal';
+import useMagnetic from '../hooks/useMagnetic';
 
 export default function Hero() {
+    const magneticBtnRef = useMagnetic(0.3, 80);
+    const magneticBtn2Ref = useMagnetic(0.25, 70);
 
     const scrollTo = (id) => {
         const el = document.querySelector(id);
@@ -23,6 +26,7 @@ export default function Hero() {
                 padding: '120px 24px 80px',
             }}
         >
+
             {/* Animated Background Orbs */}
             <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
                 <motion.div
@@ -88,7 +92,11 @@ export default function Hero() {
                             color: 'var(--text-secondary)',
                         }}
                     >
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ade80', display: 'inline-block' }} />
+                        <motion.span
+                            animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
+                            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                            style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ade80', display: 'inline-block', boxShadow: '0 0 8px #4ade80' }}
+                        />
                         Open to opportunities
                     </motion.div>
                 </ScrollReveal>
@@ -141,12 +149,16 @@ export default function Hero() {
                         flexWrap: 'wrap',
                         marginBottom: 48,
                     }}>
-                        <button className="btn-primary" onClick={() => scrollTo('#projects')}>
-                            View Projects <FiArrowDown />
-                        </button>
-                        <button className="btn-outline" onClick={() => scrollTo('#contact')}>
-                            Contact Me <FiMail />
-                        </button>
+                        <div ref={magneticBtnRef}>
+                            <button className="btn-primary magnetic-btn" onClick={() => scrollTo('#projects')}>
+                                View Projects <FiArrowDown />
+                            </button>
+                        </div>
+                        <div ref={magneticBtn2Ref}>
+                            <button className="btn-outline magnetic-btn" onClick={() => scrollTo('#contact')}>
+                                Contact Me <FiMail />
+                            </button>
+                        </div>
                     </div>
                 </ScrollReveal>
 
@@ -174,15 +186,17 @@ export default function Hero() {
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     color: 'var(--text-secondary)',
-                                    transition: 'color 0.3s, border-color 0.3s',
+                                    transition: 'color 0.3s, border-color 0.3s, box-shadow 0.3s',
                                 }}
                                 onMouseEnter={(e) => {
                                     e.currentTarget.style.color = 'var(--color-primary)';
                                     e.currentTarget.style.borderColor = 'var(--color-primary)';
+                                    e.currentTarget.style.boxShadow = '0 0 20px var(--glow-primary)';
                                 }}
                                 onMouseLeave={(e) => {
                                     e.currentTarget.style.color = 'var(--text-secondary)';
                                     e.currentTarget.style.borderColor = 'var(--border-color)';
+                                    e.currentTarget.style.boxShadow = 'none';
                                 }}
                                 aria-label={social.label}
                             >

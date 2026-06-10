@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiX, FiGithub, FiExternalLink } from 'react-icons/fi';
 import MetricsBar from './MetricsBar';
+import useTilt from '../hooks/useTilt';
 
 const categoryColors = {
     DL: { bg: 'rgba(108,99,255,0.15)', color: '#8b83ff', label: 'Deep Learning' },
@@ -11,20 +12,22 @@ const categoryColors = {
 
 function ProjectCard({ project, onClick }) {
     const cat = categoryColors[project.category] || categoryColors.Web;
+    const tiltRef = useTilt(10, 0.12);
 
     return (
         <motion.div
+            ref={tiltRef}
             layout
-            whileHover={{ y: -6, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={onClick}
+            className="project-card-tilt shimmer-card"
             style={{
                 background: 'var(--bg-surface)',
                 border: '1px solid var(--border-color)',
                 borderRadius: 'var(--radius-lg)',
                 padding: 24,
                 cursor: 'pointer',
-                transition: 'box-shadow 0.3s',
+                transition: 'box-shadow 0.3s, border-color 0.3s',
                 position: 'relative',
                 overflow: 'hidden',
             }}

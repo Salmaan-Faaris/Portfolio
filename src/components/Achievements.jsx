@@ -3,11 +3,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiAward, FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import ScrollReveal from './ScrollReveal';
 import achievements from '../data/achievements.json';
+import useTilt from '../hooks/useTilt';
 
 function AchievementCard({ achievement, isOpen, onToggle }) {
+    const tiltRef = useTilt(8, 0.1);
+
     return (
         <motion.div
+            ref={tiltRef}
             layout
+            className="achievement-card-tilt"
             style={{
                 background: 'var(--bg-surface)',
                 border: '1px solid var(--border-color)',
@@ -52,9 +57,13 @@ function AchievementCard({ achievement, isOpen, onToggle }) {
                         <h3 style={{ fontSize: '1.05rem', fontWeight: 700, lineHeight: 1.3 }}>
                             {achievement.title}
                         </h3>
-                        <span style={{ color: 'var(--text-muted)', flexShrink: 0, display: 'flex', alignItems: 'center' }}>
-                            {isOpen ? <FiChevronUp size={18} /> : <FiChevronDown size={18} />}
-                        </span>
+                        <motion.span
+                            animate={{ rotate: isOpen ? 180 : 0 }}
+                            transition={{ duration: 0.3 }}
+                            style={{ color: 'var(--text-muted)', flexShrink: 0, display: 'flex', alignItems: 'center' }}
+                        >
+                            <FiChevronDown size={18} />
+                        </motion.span>
                     </div>
                     <span style={{
                         fontSize: '0.8rem',

@@ -3,9 +3,12 @@ import { motion } from 'framer-motion';
 import { FiSend, FiGithub, FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import { FaLinkedinIn } from 'react-icons/fa';
 import ScrollReveal from './ScrollReveal';
+import GridBackground from './GridBackground';
+import useMagnetic from '../hooks/useMagnetic';
 
 export default function Contact() {
     const [form, setForm] = useState({ name: '', subject: '', message: '' });
+    const magneticSubmitRef = useMagnetic(0.25, 60);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -43,7 +46,10 @@ export default function Contact() {
 
     return (
         <section id="contact" style={{ position: 'relative' }}>
-            <div className="section-container">
+            {/* Interactive Grid Background */}
+            <GridBackground />
+
+            <div className="section-container" style={{ position: 'relative', zIndex: 1 }}>
                 <ScrollReveal>
                     <h2 className="section-title gradient-text">Get In Touch</h2>
                     <p className="section-subtitle">
@@ -145,15 +151,17 @@ export default function Contact() {
                                     }}
                                 />
                             </div>
-                            <motion.button
-                                type="submit"
-                                className="btn-primary"
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                                style={{ width: '100%', justifyContent: 'center' }}
-                            >
-                                Send Message <FiSend />
-                            </motion.button>
+                            <div ref={magneticSubmitRef}>
+                                <motion.button
+                                    type="submit"
+                                    className="btn-primary"
+                                    whileHover={{ scale: 1.02 }}
+                                    whileTap={{ scale: 0.98 }}
+                                    style={{ width: '100%', justifyContent: 'center' }}
+                                >
+                                    Send Message <FiSend />
+                                </motion.button>
+                            </div>
                         </form>
                     </ScrollReveal>
 
@@ -175,7 +183,11 @@ export default function Contact() {
 
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginBottom: 36 }}>
                                 {contactInfo.map((info) => (
-                                    <div key={info.label} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                                    <motion.div
+                                        key={info.label}
+                                        whileHover={{ x: 6 }}
+                                        style={{ display: 'flex', alignItems: 'center', gap: 14, cursor: 'default' }}
+                                    >
                                         <div style={{
                                             width: 44,
                                             height: 44,
@@ -186,6 +198,7 @@ export default function Contact() {
                                             justifyContent: 'center',
                                             color: 'var(--color-primary)',
                                             flexShrink: 0,
+                                            transition: 'background 0.3s',
                                         }}>
                                             {info.icon}
                                         </div>
@@ -207,7 +220,7 @@ export default function Contact() {
                                                 {info.label}
                                             </span>
                                         )}
-                                    </div>
+                                    </motion.div>
                                 ))}
                             </div>
 
@@ -240,15 +253,17 @@ export default function Contact() {
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                             color: 'var(--text-secondary)',
-                                            transition: 'color 0.3s, border-color 0.3s',
+                                            transition: 'color 0.3s, border-color 0.3s, box-shadow 0.3s',
                                         }}
                                         onMouseEnter={(e) => {
                                             e.currentTarget.style.color = 'var(--color-primary)';
                                             e.currentTarget.style.borderColor = 'var(--color-primary)';
+                                            e.currentTarget.style.boxShadow = '0 0 20px var(--glow-primary)';
                                         }}
                                         onMouseLeave={(e) => {
                                             e.currentTarget.style.color = 'var(--text-secondary)';
                                             e.currentTarget.style.borderColor = 'var(--border-color)';
+                                            e.currentTarget.style.boxShadow = 'none';
                                         }}
                                         aria-label={social.label}
                                     >

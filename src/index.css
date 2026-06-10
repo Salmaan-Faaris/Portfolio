@@ -198,3 +198,74 @@ img {
     font-size: 14px;
   }
 }
+
+/* Custom cursor dot/ring enhances but does NOT hide the native pointer */
+
+/* ── Shimmer Card Sweep ── */
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(108, 99, 255, 0.06),
+    rgba(0, 212, 255, 0.04),
+    transparent
+  );
+  transition: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.shimmer-card:hover::before {
+  animation: shimmer-sweep 0.8s ease-out forwards;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+/* ── Click Ripple Burst ── */
+.cursor-ripple {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(108, 99, 255, 0.4) 0%, transparent 70%);
+  animation: ripple-burst 0.6s ease-out forwards;
+}
+
+@keyframes ripple-burst {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+  }
+  100% {
+    width: 80px;
+    height: 80px;
+    opacity: 0;
+  }
+}
+
+/* ── Magnetic Button Helper ── */
+.magnetic-btn {
+  display: inline-flex;
+  will-change: transform;
+}

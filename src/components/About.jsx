@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import {
   FiCode,
   FiDatabase,
@@ -24,6 +25,7 @@ import {
   SiOracle,
 } from "react-icons/si";
 import ScrollReveal from "./ScrollReveal";
+import GridBackground from "./GridBackground";
 
 const skillCategories = [
   {
@@ -68,20 +70,20 @@ const skillCategories = [
 ];
 
 const toolIcons = [
-  { icon: <SiPython size={28} />, label: "Python" },
-  { icon: <SiTensorflow size={28} />, label: "TensorFlow" },
-  { icon: <SiPytorch size={28} />, label: "PyTorch" },
-  { icon: <SiOpencv size={28} />, label: "OpenCV" },
-  { icon: <SiReact size={28} />, label: "React" },
-  { icon: <SiNodedotjs size={28} />, label: "Node.js" },
-  { icon: <SiJavascript size={28} />, label: "JavaScript" },
-  { icon: <SiFlask size={28} />, label: "Flask" },
-  { icon: <SiMongodb size={28} />, label: "MongoDB" },
-  { icon: <SiMysql size={28} />, label: "MySQL" },
-  { icon: <SiGit size={28} />, label: "Git" },
-  { icon: <SiGooglecloud size={28} />, label: "GCP" },
-  { icon: <SiFigma size={28} />, label: "Figma" },
-  { icon: <SiOracle size={28} />, label: "Oracle" },
+  { icon: <SiPython size={28} />, label: "Python", level: 92, color: "#3776AB" },
+  { icon: <SiTensorflow size={28} />, label: "TensorFlow", level: 82, color: "#FF6F00" },
+  { icon: <SiPytorch size={28} />, label: "PyTorch", level: 78, color: "#EE4C2C" },
+  { icon: <SiOpencv size={28} />, label: "OpenCV", level: 75, color: "#5C3EE8" },
+  { icon: <SiReact size={28} />, label: "React", level: 85, color: "#61DAFB" },
+  { icon: <SiNodedotjs size={28} />, label: "Node.js", level: 80, color: "#339933" },
+  { icon: <SiJavascript size={28} />, label: "JavaScript", level: 88, color: "#F7DF1E" },
+  { icon: <SiFlask size={28} />, label: "Flask", level: 76, color: "#ffffff" },
+  { icon: <SiMongodb size={28} />, label: "MongoDB", level: 72, color: "#47A248" },
+  { icon: <SiMysql size={28} />, label: "MySQL", level: 78, color: "#4479A1" },
+  { icon: <SiGit size={28} />, label: "Git", level: 85, color: "#F05032" },
+  { icon: <SiGooglecloud size={28} />, label: "GCP", level: 65, color: "#4285F4" },
+  { icon: <SiFigma size={28} />, label: "Figma", level: 70, color: "#F24E1E" },
+  { icon: <SiOracle size={28} />, label: "Oracle", level: 60, color: "#F80000" },
 ];
 
 const education = [
@@ -105,13 +107,105 @@ const education = [
   },
 ];
 
+// Animated SVG Skill Ring Component
+function SkillRing({ tool, index }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const radius = 32;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (tool.level / 100) * circumference;
+
+  return (
+    <motion.div
+      ref={ref}
+      whileHover={{ y: -8, scale: 1.08 }}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 6,
+        padding: "14px 16px",
+        background: "var(--bg-primary)",
+        borderRadius: "var(--radius-md)",
+        border: "1px solid var(--border-color)",
+        cursor: "default",
+        minWidth: 90,
+        transition: "border-color 0.3s, box-shadow 0.3s",
+        position: "relative",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = tool.color;
+        e.currentTarget.style.boxShadow = `0 0 20px ${tool.color}33, 0 8px 30px ${tool.color}22`;
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = "var(--border-color)";
+        e.currentTarget.style.boxShadow = "none";
+      }}
+    >
+      {/* SVG Ring */}
+      <div style={{ position: "relative", width: 76, height: 76 }}>
+        <svg width={76} height={76} style={{ transform: "rotate(-90deg)" }}>
+          {/* Background circle */}
+          <circle
+            cx={38}
+            cy={38}
+            r={radius}
+            fill="none"
+            stroke="var(--border-color)"
+            strokeWidth={3}
+          />
+          {/* Animated progress circle */}
+          <motion.circle
+            cx={38}
+            cy={38}
+            r={radius}
+            fill="none"
+            stroke={tool.color}
+            strokeWidth={3}
+            strokeLinecap="round"
+            strokeDasharray={circumference}
+            initial={{ strokeDashoffset: circumference }}
+            animate={isInView ? { strokeDashoffset: offset } : { strokeDashoffset: circumference }}
+            transition={{ duration: 1.5, delay: index * 0.08, ease: "easeOut" }}
+            style={{
+              filter: `drop-shadow(0 0 4px ${tool.color}66)`,
+            }}
+          />
+        </svg>
+        {/* Icon centered */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "var(--text-secondary)",
+          }}
+        >
+          {tool.icon}
+        </div>
+      </div>
+      <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "var(--text-secondary)" }}>
+        {tool.label}
+      </span>
+      <span style={{ fontSize: "0.65rem", fontWeight: 700, color: tool.color }}>
+        {tool.level}%
+      </span>
+    </motion.div>
+  );
+}
+
 export default function About() {
   return (
     <section
       id="about"
       style={{ background: "var(--bg-surface)", position: "relative" }}
     >
-      <div className="section-container">
+      {/* Interactive Grid Background */}
+      <GridBackground />
+
+      <div className="section-container" style={{ position: "relative", zIndex: 1 }}>
         <ScrollReveal>
           <h2 className="section-title gradient-text">About Me</h2>
           <p className="section-subtitle">
@@ -138,8 +232,9 @@ export default function About() {
             </h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {education.map((edu, i) => (
-                <div
+                <motion.div
                   key={i}
+                  whileHover={{ x: 6, borderColor: "var(--color-primary)" }}
                   style={{
                     display: "flex",
                     gap: 20,
@@ -149,6 +244,8 @@ export default function About() {
                     border: "1px solid var(--border-color)",
                     alignItems: "flex-start",
                     flexWrap: "wrap",
+                    transition: "border-color 0.3s, transform 0.3s",
+                    borderLeft: "3px solid var(--color-primary)",
                   }}
                 >
                   <span
@@ -193,7 +290,7 @@ export default function About() {
                       </p>
                     )}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -224,13 +321,23 @@ export default function About() {
               }}
             >
               {skillCategories.map((cat) => (
-                <div
+                <motion.div
                   key={cat.title}
+                  whileHover={{ y: -3 }}
                   style={{
                     padding: 20,
                     background: "var(--bg-primary)",
                     borderRadius: "var(--radius-md)",
                     border: "1px solid var(--border-color)",
+                    transition: "border-color 0.3s, box-shadow 0.3s",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = "var(--color-primary)";
+                    e.currentTarget.style.boxShadow = "0 8px 24px var(--glow-primary)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = "var(--border-color)";
+                    e.currentTarget.style.boxShadow = "none";
                   }}
                 >
                   <div
@@ -255,8 +362,13 @@ export default function About() {
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {cat.skills.map((skill) => (
-                      <span
+                      <motion.span
                         key={skill}
+                        whileHover={{
+                          scale: 1.08,
+                          background: "var(--color-primary)",
+                          color: "#fff",
+                        }}
                         style={{
                           padding: "5px 12px",
                           borderRadius: "var(--radius-xl)",
@@ -265,19 +377,21 @@ export default function About() {
                           color: "var(--text-secondary)",
                           fontSize: "0.78rem",
                           fontWeight: 500,
+                          cursor: "default",
+                          transition: "all 0.25s ease",
                         }}
                       >
                         {skill}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </ScrollReveal>
 
-        {/* Tools Marquee */}
+        {/* Tools with Animated Skill Rings */}
         <ScrollReveal delay={0.3}>
           <div style={{ marginBottom: 60 }}>
             <h3
@@ -302,38 +416,8 @@ export default function About() {
                 justifyContent: "center",
               }}
             >
-              {toolIcons.map((tool) => (
-                <motion.div
-                  key={tool.label}
-                  whileHover={{ y: -6, scale: 1.1 }}
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "16px 20px",
-                    background: "var(--bg-primary)",
-                    borderRadius: "var(--radius-md)",
-                    border: "1px solid var(--border-color)",
-                    color: "var(--text-secondary)",
-                    cursor: "default",
-                    minWidth: 80,
-                    transition: "border-color 0.3s, color 0.3s",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = "var(--color-primary)";
-                    e.currentTarget.style.color = "var(--color-primary)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = "var(--border-color)";
-                    e.currentTarget.style.color = "var(--text-secondary)";
-                  }}
-                >
-                  {tool.icon}
-                  <span style={{ fontSize: "0.7rem", fontWeight: 500 }}>
-                    {tool.label}
-                  </span>
-                </motion.div>
+              {toolIcons.map((tool, index) => (
+                <SkillRing key={tool.label} tool={tool} index={index} />
               ))}
             </div>
           </div>
@@ -341,7 +425,8 @@ export default function About() {
 
         {/* Career Goals */}
         <ScrollReveal delay={0.4}>
-          <div
+          <motion.div
+            whileHover={{ y: -4 }}
             style={{
               padding: 28,
               background: "var(--bg-primary)",
@@ -349,6 +434,15 @@ export default function About() {
               border: "1px solid var(--border-color)",
               position: "relative",
               overflow: "hidden",
+              transition: "border-color 0.3s, box-shadow 0.3s",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = "var(--color-accent)";
+              e.currentTarget.style.boxShadow = "0 8px 30px var(--glow-accent)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = "var(--border-color)";
+              e.currentTarget.style.boxShadow = "none";
             }}
           >
             <h3
@@ -386,7 +480,7 @@ export default function About() {
                 filter: "blur(20px)",
               }}
             />
-          </div>
+          </motion.div>
         </ScrollReveal>
       </div>
     </section>
