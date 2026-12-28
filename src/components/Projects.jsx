@@ -1,86 +1,23 @@
 import { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { FiFilter } from 'react-icons/fi';
+import { FiGithub } from 'react-icons/fi';
+import { profile } from '../data/profile';
 import { ProjectCard, ProjectModal } from './ProjectCard';
-import ScrollReveal from './ScrollReveal';
 import projects from '../data/projects.json';
-
-const categories = ['All', 'DL', 'ML', 'Web','Java'];
-const categoryLabels = { All: 'All Projects', DL: 'Deep Learning', ML: 'Machine Learning', Web: 'Web Dev', Java: 'Java Programming' };
-
+const filters = [['All', 'All work'], ['AI', 'AI & research'], ['Backend', 'Backend'], ['DevOps', 'Infrastructure'], ['Web', 'Web apps']];
 export default function Projects() {
-    const [activeFilter, setActiveFilter] = useState('All');
-    const [selectedProject, setSelectedProject] = useState(null);
-
-    const filtered = activeFilter === 'All' ? projects : projects.filter((p) => p.category === activeFilter);
-
-    return (
-        <section id="projects" style={{ background: 'var(--bg-surface)', position: 'relative' }}>
-            <div className="section-container">
-                <ScrollReveal>
-                    <h2 className="section-title gradient-text">Projects</h2>
-                    <p className="section-subtitle">
-                        Research, academic, and personal projects spanning AI, ML, and web development
-                    </p>
-                </ScrollReveal>
-
-                {/* Filter Tabs */}
-                <ScrollReveal delay={0.1}>
-                    <div style={{
-                        display: 'flex',
-                        gap: 8,
-                        marginBottom: 40,
-                        flexWrap: 'wrap',
-                    }}>
-                        {categories.map((cat) => (
-                            <button
-                                key={cat}
-                                onClick={() => setActiveFilter(cat)}
-                                style={{
-                                    padding: '10px 22px',
-                                    borderRadius: 'var(--radius-xl)',
-                                    border: '1px solid',
-                                    borderColor: activeFilter === cat ? 'var(--color-primary)' : 'var(--border-color)',
-                                    background: activeFilter === cat ? 'var(--color-primary)' : 'transparent',
-                                    color: activeFilter === cat ? 'white' : 'var(--text-secondary)',
-                                    fontSize: '0.85rem',
-                                    fontWeight: 600,
-                                    cursor: 'pointer',
-                                    transition: 'all 0.3s',
-                                    fontFamily: 'Inter, sans-serif',
-                                }}
-                            >
-                                {categoryLabels[cat]}
-                            </button>
-                        ))}
-                    </div>
-                </ScrollReveal>
-
-                {/* Project Grid */}
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
-                    gap: 24,
-                }}>
-                    {filtered.map((project, index) => (
-                        <ScrollReveal key={project.id} delay={index * 0.1}>
-                            <ProjectCard
-                                project={project}
-                                onClick={() => setSelectedProject(project)}
-                            />
-                        </ScrollReveal>
-                    ))}
-                </div>
-
-                {/* Modal */}
-                <AnimatePresence>
-                    {selectedProject && (
-                        <ProjectModal
-                            project={selectedProject}
-                            onClose={() => setSelectedProject(null)}
-                        />
-                    )}
-                </AnimatePresence>
-            </div>
-        </section>
-    );
+  const [filter, setFilter] = useState('All');
+  const [selected, setSelected] = useState(null);
+  const matches = p => filter === 'All' || (filter === 'AI' ? ['ML', 'DL', 'CV'].includes(p.category) : p.category === filter);
+  const featured = projects.filter(p => p.featured && matches(p));
+  const other = projects.filter(p => !p.featured && matches(p));
+  return <section id="projects" className="section container">
+    <div className="section-heading"><div><p className="eyebrow">SELECTED WORK</p><h2>Built to learn.<br />Built to solve<span>.</span></h2></div><p>Research experiments, backend services, and hands-on infrastructure. Here’s what I’ve been working on.</p></div>
+    <div className="project-filters" role="group" aria-label="Filter projects"><FiFilter aria-hidden="true" />{filters.map(([value, label]) => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div>
+    <p className="sr-only" aria-live="polite">{featured.length} selected projects and {other.length} other projects</p>
+    <div className="project-grid">{featured.map(project => <ProjectCard key={project.id} project={project} onClick={() => setSelected(project)} />)}</div>
+    {other.length > 0 && <details className="other-projects" key={filter} open><summary>More experiments & earlier work <span>{other.length} projects</span></summary><div className="project-grid compact-grid">{other.map(project => <ProjectCard key={project.id} project={project} onClick={() => setSelected(project)} compact />)}</div></details>}
+    <div className="github-collection"><span>More labs, experiments, and open-source work live on GitHub.</span><a href={`${profile.github}?tab=repositories`} target="_blank" rel="noreferrer"><FiGithub /> Browse all repositories</a></div>
+    {selected && <ProjectModal key={selected.id} project={selected} onClose={() => setSelected(null)} />}
+  </section>;
 }

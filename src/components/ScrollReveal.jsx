@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 
 export default function ScrollReveal({ children, direction = 'up', delay = 0, className = '', style = {} }) {
     const ref = useRef(null);
@@ -13,7 +13,7 @@ export default function ScrollReveal({ children, direction = 'up', delay = 0, cl
     };
 
     return (
-        <motion.div
+        <Motion.div
             ref={ref}
             initial={{
                 opacity: 0,
@@ -29,6 +29,6 @@ export default function ScrollReveal({ children, direction = 'up', delay = 0, cl
             style={style}
         >
             {children}
-        </motion.div>
+        </Motion.div>
     );
 }

@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 
 export default function MetricsBar({ label, value, isPercentage = true }) {
@@ -43,7 +43,7 @@ export default function MetricsBar({ label, value, isPercentage = true }) {
                 background: 'var(--bg-surface-2)',
                 overflow: 'hidden',
             }}>
-                <motion.div
+                <Motion.div
                     initial={{ width: 0 }}
                     animate={isInView ? { width: `${Math.min(value, 100)}%` } : { width: 0 }}
                     transition={{ duration: 1.5, ease: 'easeOut' }}

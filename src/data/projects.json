@@ -1,216 +1,620 @@
 [
-    {
-        "id": 1,
-        "title": "Microplastic Detection in Marine Bodies",
-        "shortDescription": "Object detection pipeline using YOLOv5 to identify microplastics in marine body images, supporting marine conservation efforts.",
-        "fullDescription": "Developed an object detection pipeline to identify microplastics in marine body images using the YOLOv5 architecture. Preprocessed a custom dataset by converting annotations to YOLO format and splitting it into training and validation sets. Applied data augmentation and experimented with multiple input resolutions (416, 640, 800) to optimize accuracy–performance trade-offs. Trained and evaluated the model locally due to data privacy and resource management constraints. Achieved high precision in detecting small microplastic particles, demonstrating feasibility for marine conservation applications.",
-        "category": "DL",
-        "techStack": [
-            "Python",
-            "YOLOv5",
-            "PyTorch",
-            "OpenCV",
-            "NumPy"
-        ],
-        "githubLink": "https://github.com/Salmaan-Faaris/Micro-Plastic_Detection",
-        "demoLink": "",
-        "metrics": {
-            "Precision": 92,
-            "Recall": 88,
-            "mAP@0.5": 90
-        },
-        "images": []
+  {
+    "id": 12,
+    "title": "Malayalam Medical ASR",
+    "shortDescription": "From Malayalam clinical speech to structured, clinician-reviewable prescription drafts.",
+    "fullDescription": "Developing a system that combines Malayalam IndicConformer transcription, medical-term correction suggestions, medical NER, and structured prescription drafting. Prepared 525 verified audio-transcript pairs: 500 synthetic and 25 human recordings. Fine-tuned multilingual DistilBERT for eight medical entity types.",
+    "category": "ML",
+    "techStack": [
+      "IndicConformer",
+      "DistilBERT",
+      "Python",
+      "ASR",
+      "Medical NER"
+    ],
+    "githubLink": null,
+    "demoLink": "",
+    "images": [],
+    "featured": true,
+    "status": "In progress · 2026–2027",
+    "context": "Research & academic project",
+    "metrics": [
+      {
+        "label": "ASR word error rate",
+        "value": "35.11%"
+      },
+      {
+        "label": "ASR character error rate",
+        "value": "5.62%"
+      },
+      {
+        "label": "Medical NER F1",
+        "value": "84.51%"
+      }
+    ],
+    "evaluationNote": "Pretrained ASR evaluated on 25 human recordings. NER F1 is measured on human reference transcripts, not end-to-end ASR output.",
+    "steps": [
+      "Malayalam audio",
+      "ASR transcription",
+      "Medical NER",
+      "Reviewable draft"
+    ],
+    "outcome": "Built the research dataset and evaluated ASR and NER components separately.",
+    "limitation": "Medical-domain ASR fine-tuning remains planned. Prescription output is a draft for clinician review, not autonomous medical advice.",
+    "references": [
+      {
+        "label": "IndicConformer model",
+        "url": "https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual",
+        "kind": "Model reference"
+      },
+      {
+        "label": "DistilBERT documentation",
+        "url": "https://huggingface.co/docs/transformers/model_doc/distilbert",
+        "kind": "Technical reference"
+      }
+    ],
+    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation."
+  },
+  {
+    "id": 11,
+    "title": "RoBERTa Bias Detection",
+    "shortDescription": "Comparing transformer variants to detect explicit and subtle bias in text.",
+    "fullDescription": "Compared RoBERTa Base, Large, and Distil variants using a balanced, augmented classification dataset. Applied class-weighted loss and hyperparameter tuning, with RoBERTa-large reporting 92.5% accuracy and 0.8722 F1.",
+    "category": "DL",
+    "techStack": [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "Hugging Face Datasets",
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
+      "Kaggle"
+    ],
+    "githubLink": null,
+    "demoLink": "",
+    "metrics": [
+      {
+        "label": "Accuracy",
+        "value": "92.5%"
+      },
+      {
+        "label": "F1 score",
+        "value": "0.8722"
+      }
+    ],
+    "images": [],
+    "featured": true,
+    "status": "Academic project",
+    "context": "Academic and personal work",
+    "evaluationNote": "Reported experiment results from my resume. Dataset size, split methodology, and full evaluation artifacts are not linked here.",
+    "steps": [
+      "Balanced dataset",
+      "Variant comparison",
+      "Weighted loss",
+      "Evaluation"
+    ],
+    "outcome": "Compared model size and classification performance using a shared experimental workflow.",
+    "limitation": "These are classification results, not a guarantee of generalization across all forms of bias.",
+    "references": [
+      {
+        "label": "RoBERTa documentation",
+        "url": "https://huggingface.co/docs/transformers/model_doc/roberta",
+        "kind": "Technical reference"
+      },
+      {
+        "label": "RealToxicityPrompts dataset",
+        "url": "https://huggingface.co/datasets/allenai/real-toxicity-prompts",
+        "kind": "Dataset reference"
+      }
+    ],
+    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation."
+  },
+  {
+    "id": 13,
+    "title": "URL Shortener API",
+    "shortDescription": "A containerized backend with automated checks, image publishing, and infrastructure as code.",
+    "fullDescription": "Developed a URL-shortening API using Flask and PostgreSQL, packaged with Docker Compose. Automated linting, testing, and container-image publishing using GitHub Actions. Developed Terraform configurations for AWS VPCs, subnets, and security groups.",
+    "category": "Backend",
+    "techStack": [
+      "Flask",
+      "PostgreSQL",
+      "Docker Compose",
+      "GitHub Actions",
+      "Terraform",
+      "AWS"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/url-shortener",
+    "demoLink": "",
+    "images": [],
+    "metrics": [],
+    "featured": true,
+    "status": "Personal project",
+    "context": "Backend & delivery automation",
+    "steps": [
+      "Flask API",
+      "PostgreSQL",
+      "Docker Compose",
+      "GitHub Actions"
+    ],
+    "outcome": "Connected application development with repeatable packaging and CI/CD.",
+    "limitation": "Terraform configuration is not presented as evidence of a currently running AWS deployment.",
+    "references": [
+      {
+        "label": "Project README",
+        "url": "https://github.com/Salmaan-Faaris/url-shortener/blob/main/README.md",
+        "kind": "My project"
+      },
+      {
+        "label": "CI workflow",
+        "url": "https://github.com/Salmaan-Faaris/url-shortener/blob/main/.github/workflows/ci.yml",
+        "kind": "My project"
+      },
+      {
+        "label": "Docker Compose configuration",
+        "url": "https://github.com/Salmaan-Faaris/url-shortener/blob/main/docker-compose.yml",
+        "kind": "My project"
+      }
+    ],
+    "sourceNote": ""
+  },
+  {
+    "id": 14,
+    "title": "Self-Hosted Home Server",
+    "shortDescription": "A hands-on Linux environment for code hosting, observability, and private remote access.",
+    "fullDescription": "Set up and administered a Linux home server with Tailscale for private remote access and SSH management. Hosted Gitea, Grafana, Prometheus, and Pi-hole for code hosting, monitoring, and network-wide DNS filtering.",
+    "category": "DevOps",
+    "techStack": [
+      "Linux",
+      "Tailscale",
+      "Gitea",
+      "Grafana",
+      "Prometheus",
+      "Pi-hole"
+    ],
+    "githubLink": null,
+    "demoLink": "",
+    "images": [],
+    "metrics": [],
+    "featured": true,
+    "status": "Personal project",
+    "context": "Infrastructure & self-hosting",
+    "steps": [
+      "Linux host",
+      "Private access",
+      "Self-hosted services",
+      "Monitoring"
+    ],
+    "outcome": "Gained hands-on experience operating services and observing a self-hosted environment.",
+    "limitation": "The server is privately accessed; no public administration endpoints or credentials are shared.",
+    "references": [
+      {
+        "label": "Tailscale quickstart",
+        "url": "https://tailscale.com/docs/how-to/quickstart",
+        "kind": "Technical reference"
+      },
+      {
+        "label": "Prometheus overview",
+        "url": "https://prometheus.io/docs/introduction/overview/",
+        "kind": "Technical reference"
+      },
+      {
+        "label": "Gitea documentation",
+        "url": "https://docs.gitea.com/",
+        "kind": "Technical reference"
+      }
+    ],
+    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation."
+  },
+  {
+    "id": 1,
+    "title": "Microplastic Detection in Marine Bodies",
+    "shortDescription": "A YOLOv5 pipeline exploring small-particle detection in marine imagery.",
+    "fullDescription": "Prepared a custom annotated dataset in YOLO format and applied augmentation for small-object detection. Compared input resolutions of 416, 640, and 800 to study detection quality against computational cost.",
+    "category": "DL",
+    "techStack": [
+      "Python",
+      "YOLOv5",
+      "PyTorch",
+      "OpenCV",
+      "NumPy"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/Micro-Plastic_Detection",
+    "demoLink": "",
+    "metrics": [],
+    "images": [],
+    "featured": true,
+    "status": "Academic project",
+    "context": "Academic and personal work",
+    "evaluationNote": "",
+    "steps": [
+      "Marine imagery",
+      "YOLO annotations",
+      "Augmentation",
+      "YOLOv5 detection"
+    ],
+    "outcome": "Built and compared object-detection workflows across three input resolutions.",
+    "limitation": "Dataset and evaluation artifacts are not published with this portfolio; no unsupported detection scores are displayed.",
+    "references": [
+      {
+        "label": "Project repository",
+        "url": "https://github.com/Salmaan-Faaris/Micro-Plastic_Detection",
+        "kind": "My project"
+      },
+      {
+        "label": "YOLOv5",
+        "url": "https://github.com/ultralytics/yolov5",
+        "kind": "Framework reference"
+      }
+    ],
+    "sourceNote": ""
+  },
+  {
+    "id": 10,
+    "title": "Roast My Resume",
+    "shortDescription": "An AI-assisted resume review app with document-aware feedback and a candid recruiter persona.",
+    "fullDescription": "Developed a React resume-review application using PDF.js, Pollinations AI, and retrieval-augmented generation to provide document-aware feedback. PDF parsing runs in the browser; AI feedback uses an external API.",
+    "category": "Web",
+    "techStack": [
+      "React.js",
+      "PDF.js",
+      "Pollinations AI API",
+      "RAG"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/Roast_My_Resume",
+    "demoLink": "",
+    "metrics": [],
+    "images": [
+      "/Images/Roast_My_Resume (1).png",
+      "/Images/Roast_My_Resume (2).png"
+    ],
+    "featured": true,
+    "status": "Personal project",
+    "context": "Academic and personal work",
+    "evaluationNote": "",
+    "steps": [
+      "Upload PDF",
+      "PDF.js parsing",
+      "Document context",
+      "AI feedback"
+    ],
+    "outcome": "Created an interactive interface for document-aware resume feedback.",
+    "limitation": "Client-side PDF parsing does not mean the entire AI workflow is offline. The project uses an external AI API.",
+    "references": [
+      {
+        "label": "Document parsing implementation",
+        "url": "https://github.com/Salmaan-Faaris/Roast_My_Resume/blob/main/src/utils/parseResume.js",
+        "kind": "My project"
+      },
+      {
+        "label": "Retrieval implementation",
+        "url": "https://github.com/Salmaan-Faaris/Roast_My_Resume/blob/main/src/utils/search.js",
+        "kind": "My project"
+      },
+      {
+        "label": "PDF.js",
+        "url": "https://mozilla.github.io/pdf.js/",
+        "kind": "Technical reference"
+      }
+    ],
+    "sourceNote": "",
+    "previewImageIndex": 1,
+    "imageCrops": [
+      {
+        "x": 520,
+        "y": 494,
+        "width": 873,
+        "height": 494,
+        "caption": "The welcome panel and document-aware review experience"
+      },
+      {
+        "x": 520,
+        "y": 281,
+        "width": 873,
+        "height": 332,
+        "caption": "Resume upload interface with supported document formats"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "MediConnect — Telemedicine Platform",
+    "shortDescription": "MERN stack web application with WebRTC for real-time doctor-patient video consultations, deployed on Google Cloud.",
+    "fullDescription": "Built a MERN doctor-patient booking application and integrated WebRTC for real-time audio and video consultations. Deployed the application on Google Cloud using a free-tier plan.",
+    "category": "Web",
+    "techStack": [
+      "React.js",
+      "Node.js",
+      "MongoDB",
+      "WebRTC",
+      "Google Cloud"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/Medi",
+    "demoLink": "",
+    "metrics": [],
+    "images": [],
+    "featured": true,
+    "status": "Academic project",
+    "context": "Academic and personal work",
+    "evaluationNote": "",
+    "steps": [
+      "React interface",
+      "Node.js API",
+      "MongoDB",
+      "WebRTC consultations"
+    ],
+    "outcome": "Connected appointment booking with real-time consultation functionality.",
+    "limitation": "The cloud deployment was a free-tier demonstration; an active public demo is not linked.",
+    "references": [
+      {
+        "label": "Project repository",
+        "url": "https://github.com/Salmaan-Faaris/Medi",
+        "kind": "My project"
+      },
+      {
+        "label": "WebRTC documentation",
+        "url": "https://webrtc.org/getting-started/overview",
+        "kind": "Technical reference"
+      }
+    ],
+    "sourceNote": "",
+    "previewKind": "mediconnect",
+    "previewAssets": {
+      "logo": "/Images/MediConnect-logo.png",
+      "doctor": "/Images/MediConnect-doctor.png"
     },
-    {
-        "id": 2,
-        "title": "Named Entity Recognition with GLiNER",
-        "shortDescription": "NER system for extracting entities from driving license images using PaddleOCR and GLiNER at PixDynamics Pvt. Ltd.",
-        "fullDescription": "Completed a one-month industry internship at PixDynamics Pvt. Ltd. (May–June 2024) at Infopark, Kochi. Gained hands-on experience in data preparation, annotation, and implementation of Named Entity Recognition (NER) models. Implemented data extraction from driving license images using PaddleOCR. Designed and optimized NER workflows to improve the accuracy of document information extraction. Annotated datasets using LabelImg and prepared structured datasets for training and testing, ensuring quality data pipelines for object detection and entity recognition tasks.",
-        "category": "ML",
-        "techStack": [
-            "Python",
-            "GLiNER",
-            "PaddleOCR",
-            "LabelImg",
-            "Anaconda"
-        ],
-        "githubLink": null,
-        "demoLink": "",
-        "metrics": {
-            "Accuracy": 94,
-            "F1 Score": 91
-        },
-        "images": []
-    },
-    {
-        "id": 3,
-        "title": "MediConnect — Telemedicine Platform",
-        "shortDescription": "MERN stack web application with WebRTC for real-time doctor-patient video consultations, deployed on Google Cloud.",
-        "fullDescription": "Developed a MERN stack web application to streamline the doctor-patient booking process, reducing wait times and improving continuity of care. Enabled digital interactions and virtual consultations, making healthcare accessible to patients unable to attend in-person visits. Integrated an online meeting feature using WebRTC, allowing real-time face-to-face video and audio consultations. Built the frontend with React.js, while the backend was implemented using Node.js with MongoDB as the database. Deployed the application on Google Cloud under a free-trial plan to demonstrate cloud hosting capabilities.",
-        "category": "Web",
-        "techStack": [
-            "React.js",
-            "Node.js",
-            "MongoDB",
-            "WebRTC",
-            "Google Cloud"
-        ],
-        "githubLink": "https://github.com/Salmaan-Faaris/Medi",
-        "demoLink": "",
-        "metrics": {},
-        "images": []
-    },
-    {
-        "id": 4,
-        "title": "CPI Analysis & Forecasting",
-        "shortDescription": "Time-series analysis of Consumer Price Index data using R and ARIMA models for economic trend forecasting.",
-        "fullDescription": "Analyzed CPI dataset (Kaggle) and carried out extensive data preprocessing and visualization. Created visualizations such as Scatter plots, Line plots and Heat maps to make the project easier to interpret. Applied ARIMA time-series models to forecast future price trends with accuracy evaluation. Delivered insights on inflation trends and their implications for economic planning.",
-        "category": "ML",
-        "techStack": [
-            "R",
-            "ARIMA",
-            "ggplot2",
-            "Kaggle"
-        ],
-        "githubLink": "https://github.com/Salmaan-Faaris/State-Level-CPI-Rural-Urban-February-2024",
-        "demoLink": "",
-        "metrics": {
-            "RMSE": 2.3,
-            "Forecast Accuracy": 87
-        },
-        "images": []
-    },
-    {
-        "id": 5,
-        "title": "Pharmacy Management System",
-        "shortDescription": "GUI-based management system for pharmacy workflows with full CRUD operations and MySQL database.",
-        "fullDescription": "Designed and implemented a GUI-based management system for pharmacy workflows. Supported CRUD (Create, Read, Update, Delete) operations with a connected MySQL database. Improved inventory handling, sales tracking, and streamlined pharmacy operations.",
-        "category": "Java",
-        "techStack": [
-            "Java",
-            "MySQL",
-            "Swing"
-        ],
-        "githubLink": "https://github.com/Salmaan-Faaris/Java-Programming-",
-        "demoLink": "",
-        "metrics": {},
-        "images": []
-    },
-    {
-        "id": 6,
-        "title": "Handwritten Digit Recognition",
-        "shortDescription": "Built a digit recognition system using Convolutional Neural Networks trained on the MNIST dataset.",
-        "fullDescription": "Built a digit recognition system using convolutional neural networks (CNN). Trained the model on the MNIST dataset achieving high accuracy on both training and test sets. Implemented data preprocessing, model architecture design, training pipeline, and evaluation metrics.",
-        "category": "DL",
-        "techStack": [
-            "Python",
-            "TensorFlow",
-            "CNN",
-            "MNIST",
-            "NumPy"
-        ],
-        "githubLink": null,
-        "demoLink": "",
-        "metrics": {
-            "Test Accuracy": 98,
-            "Training Accuracy": 99
-        },
-        "images": []
-    },
-    {
-        "id": 7,
-        "title": "Face Recognition System",
-        "shortDescription": "Real-time face detection and recognition system using OpenCV and Haar Cascade classifiers.",
-        "fullDescription": "Implemented a real-time face detection and recognition system in Python using OpenCV's Haar Cascade classifiers. The system captures video feed, detects faces in real-time, and performs recognition against a trained model.",
-        "category": "DL",
-        "techStack": [
-            "Python",
-            "OpenCV",
-            "Haar Cascade",
-            "NumPy"
-        ],
-        "githubLink": "https://github.com/Salmaan-Faaris/OpenCV-Basics",
-        "demoLink": "",
-        "metrics": {},
-        "images": []
-    },
-    {
-        "id": 8,
-        "title": "AI Samasya — Inclusive Learning Platform",
-        "shortDescription": "AI-based learning platform tailored for visually impaired learners.",
-        "fullDescription": "Won 2nd Prize at the AI Samasya Hackathon, part of the International Conclave on Generative AI held in Thiruvananthapuram. Developed an AI-based learning platform specifically designed for visually impaired learners, leveraging Generative AI to create an inclusive and accessible educational experience. Built the frontend using React.js for a responsive and intuitive user interface, and implemented backend services with Flask to handle AI-driven content generation and processing. Demonstrated the real-world application of Generative AI in inclusive education, showcasing how advanced AI techniques can bridge accessibility gaps in learning.",
-        "category": "Web",
-        "techStack": [
-            "React.js",
-            "Flask",
-            "Python",
-            "Generative AI"
-        ],
-        "githubLink": "https://github.com/Salmaan-Faaris/AISamasya",
-        "demoLink": "",
-        "metrics": {},
-        "images": []
-    },
-    {
-        "id": 9,
-        "title": "Music Genre Prediction",
-        "shortDescription": "Music genre classification system using a pre-trained HuggingFace transformer model with PyTorch and librosa.",
-        "fullDescription": "Built a music genre classification system leveraging a pre-trained audio classification model from HuggingFace Transformers. The pipeline loads audio files using librosa, extracts features via a pre-trained feature extractor, and classifies music into genres using a fine-tuned transformer model. Implemented efficient inference with PyTorch, utilizing torch.no_grad for optimized predictions. The system demonstrates the practical application of transfer learning in audio classification tasks.",
-        "category": "ML",
-        "techStack": [
-            "Python",
-            "PyTorch",
-            "HuggingFace Transformers",
-            "librosa",
-            "NumPy"
-        ],
-        "githubLink": "https://github.com/Salmaan-Faaris/Music_Type_Prediction",
-        "demoLink": "",
-        "metrics": {},
-        "images": []
-    },
-    {
-        "id": 10,
-        "title": "Roast My Resume",
-        "shortDescription": "AI-powered web app that acts as a \"brutal recruiter\" to roast uploaded resumes with instant feedback and scoring.",
-        "fullDescription": "An AI-powered web app that acts as a \"brutal recruiter\" to roast your uploaded resume. It leverages PDF.js for secure, client-side document parsing and uses the Pollinations AI API with Retrieval-Augmented Generation (RAG) to provide instant feedback, AI scoring, and actionable advice securely within the browser.",
-        "category": "Web",
-        "techStack": [
-            "React.js",
-            "PDF.js",
-            "Pollinations AI API",
-            "RAG"
-        ],
-        "githubLink": "https://github.com/Salmaan-Faaris/Roast_My_Resume",
-        "demoLink": "",
-        "metrics": {},
-        "images": [
-            "/Images/Roast_My_Resume (1).png",
-            "/Images/Roast_My_Resume (2).png"
-        ]
-    },
-    {
-        "id": 11,
-        "title": "Bias Detection in Text using Transformer Models (RoBERTa)",
-        "shortDescription": "Built a transformer-based bias detection model using RoBERTa, improving detection of subtle bias through custom dataset generation and augmentation. Applied weighted loss and hyperparameter tuning to achieve 92.5% accuracy.",
-        "fullDescription": "Developed a bias detection system to identify both explicit and subtle bias in textual data using transformer-based models. Initially trained on the AllenAI Real Toxicity Prompts dataset, key limitations were identified in detecting mild and implicit bias. To address this, a custom dataset was generated using template-based data augmentation techniques to introduce subtle bias patterns. A combined dataset was then used to improve model generalization. Implemented and compared multiple models including RoBERTa-base, DistilRoBERTa, and RoBERTa-large, with RoBERTa-large achieving the best performance. Further improved results using hyperparameter tuning and cost-sensitive learning (class-weighted loss), achieving an accuracy of 92.5% and an F1-score of 0.8722. The model demonstrated significant improvement in detecting subtle bias that was previously misclassified.",
-        "category": "DL",
-        "techStack": [
-            "Python",
-            "PyTorch",
-            "Hugging Face Transformers",
-            "Hugging Face Datasets",
-            "Scikit-learn",
-            "Pandas",
-            "NumPy",
-            "Kaggle"
-        ],
-        "githubLink": null,
-        "demoLink": "",
-        "metrics": {
-            "Accuracy": 92.5,
-            "F1 Score": 87.22
-        },
-        "images": []
-    }
+    "previewCaption": "MediConnect patient booking and online consultation portal"
+  },
+  {
+    "id": 2,
+    "title": "Named Entity Recognition with GLiNER",
+    "shortDescription": "NER system for extracting entities from driving license images using PaddleOCR and GLiNER at PixDynamics Pvt. Ltd.",
+    "fullDescription": "Developed GLiNER-based entity extraction and PaddleOCR document-processing workflows during my PixDynamics internship. Prepared and annotated datasets using LabelImg.",
+    "category": "ML",
+    "techStack": [
+      "Python",
+      "GLiNER",
+      "PaddleOCR",
+      "LabelImg",
+      "Anaconda"
+    ],
+    "githubLink": null,
+    "demoLink": "",
+    "metrics": [],
+    "images": [],
+    "featured": false,
+    "status": "Internship project",
+    "context": "PixDynamics · May–June 2024",
+    "evaluationNote": "",
+    "steps": [],
+    "references": [
+      {
+        "label": "GLiNER",
+        "url": "https://github.com/urchade/GLiNER",
+        "kind": "Model reference"
+      },
+      {
+        "label": "PaddleOCR",
+        "url": "https://github.com/PaddlePaddle/PaddleOCR",
+        "kind": "Framework reference"
+      },
+      {
+        "label": "Internship completion certificate",
+        "url": "/documents/Internship Certificate.pdf",
+        "kind": "My certificate"
+      }
+    ],
+    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation."
+  },
+  {
+    "id": 4,
+    "title": "CPI Analysis & Forecasting",
+    "shortDescription": "Time-series analysis of Consumer Price Index data using R and ARIMA models for economic trend forecasting.",
+    "fullDescription": "Analyzed CPI dataset (Kaggle) and carried out extensive data preprocessing and visualization. Created visualizations such as Scatter plots, Line plots and Heat maps to make the project easier to interpret. Applied ARIMA time-series models to forecast future price trends with accuracy evaluation. Delivered insights on inflation trends and their implications for economic planning.",
+    "category": "ML",
+    "techStack": [
+      "R",
+      "ARIMA",
+      "ggplot2",
+      "Kaggle"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/State-Level-CPI-Rural-Urban-February-2024",
+    "demoLink": "",
+    "metrics": [],
+    "images": [],
+    "featured": false,
+    "status": "Academic project",
+    "context": "Academic and personal work",
+    "evaluationNote": "",
+    "steps": [],
+    "references": [
+      {
+        "label": "Analysis repository",
+        "url": "https://github.com/Salmaan-Faaris/State-Level-CPI-Rural-Urban-February-2024",
+        "kind": "My project"
+      },
+      {
+        "label": "R ARIMA documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/arima.html",
+        "kind": "Technical reference"
+      }
+    ],
+    "sourceNote": ""
+  },
+  {
+    "id": 5,
+    "title": "Pharmacy Management System",
+    "shortDescription": "GUI-based management system for pharmacy workflows with full CRUD operations and MySQL database.",
+    "fullDescription": "Designed and implemented a GUI-based management system for pharmacy workflows. Supported CRUD (Create, Read, Update, Delete) operations with a connected MySQL database. Improved inventory handling, sales tracking, and streamlined pharmacy operations.",
+    "category": "Java",
+    "techStack": [
+      "Java",
+      "MySQL",
+      "Swing"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/Java-Programming-",
+    "demoLink": "",
+    "metrics": [],
+    "images": [],
+    "featured": false,
+    "status": "Academic project",
+    "context": "Academic and personal work",
+    "evaluationNote": "",
+    "steps": [],
+    "references": [
+      {
+        "label": "Pharmacy project source",
+        "url": "https://github.com/Salmaan-Faaris/Java-Programming-/tree/main/Pharmacy%20System%20Management",
+        "kind": "My project"
+      },
+      {
+        "label": "MySQL Connector/J reference",
+        "url": "https://github.com/mysql/mysql-connector-j",
+        "kind": "Technical reference"
+      }
+    ],
+    "sourceNote": ""
+  },
+  {
+    "id": 6,
+    "title": "Handwritten Digit Recognition",
+    "shortDescription": "Built a digit recognition system using Convolutional Neural Networks trained on the MNIST dataset.",
+    "fullDescription": "Built a convolutional neural network for handwritten digit recognition on MNIST, covering preprocessing, model construction, training, and evaluation.",
+    "category": "DL",
+    "techStack": [
+      "Python",
+      "TensorFlow",
+      "CNN",
+      "MNIST",
+      "NumPy"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/Extras/blob/main/Hand_Written_Digital_Recognition.ipynb",
+    "demoLink": "",
+    "metrics": [],
+    "images": [],
+    "featured": false,
+    "status": "Academic project",
+    "context": "Academic and personal work",
+    "evaluationNote": "",
+    "steps": [],
+    "references": [
+      {
+        "label": "Digit recognition notebook",
+        "url": "https://github.com/Salmaan-Faaris/Extras/blob/main/Hand_Written_Digital_Recognition.ipynb",
+        "kind": "My project"
+      },
+      {
+        "label": "MNIST dataset documentation",
+        "url": "https://keras.io/api/datasets/mnist/",
+        "kind": "Dataset reference"
+      }
+    ],
+    "sourceNote": ""
+  },
+  {
+    "id": 7,
+    "title": "Face Recognition System",
+    "shortDescription": "Real-time face detection using OpenCV and Haar Cascade classifiers.",
+    "fullDescription": "Explored real-time face detection and recognition in Python with OpenCV. Haar Cascade classifiers handle the face-detection stage; identity recognition requires a separate trained recognition stage.",
+    "category": "CV",
+    "techStack": [
+      "Python",
+      "OpenCV",
+      "Haar Cascade",
+      "NumPy"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/OpenCV-Basics",
+    "demoLink": "",
+    "metrics": [],
+    "images": [],
+    "featured": false,
+    "status": "Academic project",
+    "context": "Academic and personal work",
+    "evaluationNote": "",
+    "steps": [],
+    "references": [
+      {
+        "label": "OpenCV project repository",
+        "url": "https://github.com/Salmaan-Faaris/OpenCV-Basics",
+        "kind": "My project"
+      },
+      {
+        "label": "OpenCV cascade classifier tutorial",
+        "url": "https://docs.opencv.org/4.x/db/d28/tutorial_cascade_classifier.html",
+        "kind": "Technical reference"
+      }
+    ],
+    "sourceNote": ""
+  },
+  {
+    "id": 8,
+    "title": "AI Samasya — Inclusive Learning Platform",
+    "shortDescription": "AI-based learning platform tailored for visually impaired learners.",
+    "fullDescription": "Won 2nd Prize at the AI Samasya Hackathon, part of the International Conclave on Generative AI held in Thiruvananthapuram. Developed an AI-based learning platform specifically designed for visually impaired learners, leveraging Generative AI to create an inclusive and accessible educational experience. Built the frontend using React.js for a responsive and intuitive user interface, and implemented backend services with Flask to handle AI-driven content generation and processing. Demonstrated the real-world application of Generative AI in inclusive education, showcasing how advanced AI techniques can bridge accessibility gaps in learning.",
+    "category": "Web",
+    "techStack": [
+      "React.js",
+      "Flask",
+      "Python",
+      "Generative AI"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/AISamasya",
+    "demoLink": "",
+    "metrics": [],
+    "images": [],
+    "featured": false,
+    "status": "Hackathon prototype",
+    "context": "Academic and personal work",
+    "evaluationNote": "",
+    "steps": [],
+    "references": [
+      {
+        "label": "Hackathon prototype repository",
+        "url": "https://github.com/Salmaan-Faaris/AISamasya",
+        "kind": "My project"
+      },
+      {
+        "label": "Flask documentation",
+        "url": "https://flask.palletsprojects.com/en/stable/",
+        "kind": "Technical reference"
+      }
+    ],
+    "sourceNote": ""
+  },
+  {
+    "id": 9,
+    "title": "Music Genre Prediction",
+    "shortDescription": "Music genre classification system using a pre-trained HuggingFace transformer model with PyTorch and librosa.",
+    "fullDescription": "Built a music genre classification system leveraging a pre-trained audio classification model from HuggingFace Transformers. The pipeline loads audio files using librosa, extracts features via a pre-trained feature extractor, and classifies music into genres using a fine-tuned transformer model. Implemented efficient inference with PyTorch, utilizing torch.no_grad for optimized predictions. The system demonstrates the practical application of transfer learning in audio classification tasks.",
+    "category": "ML",
+    "techStack": [
+      "Python",
+      "PyTorch",
+      "HuggingFace Transformers",
+      "librosa",
+      "NumPy"
+    ],
+    "githubLink": "https://github.com/Salmaan-Faaris/Music_Type_Prediction",
+    "demoLink": "",
+    "metrics": [],
+    "images": [],
+    "featured": false,
+    "status": "Academic project",
+    "context": "Academic and personal work",
+    "evaluationNote": "",
+    "steps": [],
+    "references": [
+      {
+        "label": "Classification project repository",
+        "url": "https://github.com/Salmaan-Faaris/Music_Type_Prediction",
+        "kind": "My project"
+      },
+      {
+        "label": "Audio classification documentation",
+        "url": "https://huggingface.co/docs/transformers/tasks/audio_classification",
+        "kind": "Technical reference"
+      }
+    ],
+    "sourceNote": ""
+  }
 ]

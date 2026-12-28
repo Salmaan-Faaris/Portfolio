@@ -1,57 +1,58 @@
 import { useEffect, useRef } from 'react';
 
-/**
- * useTilt — applies 3D perspective tilt to an element on mouse hover.
- * @param {number} maxTilt - max tilt degrees (default 12)
- * @param {number} glowStrength - glow intensity 0-1 (default 0.15)
- * @returns {React.RefObject} - attach to the target element
- */
-export default function useTilt(maxTilt = 12, glowStrength = 0.15) {
+/** Optional pointer tilt. Attach to a stable card; keep animation transforms on other elements. */
+export default function useTilt(maxTilt = 3) {
   const ref = useRef(null);
-
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    // Disable on touch devices
-    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) return;
-
-    el.style.transformStyle = 'preserve-3d';
-    el.style.willChange = 'transform';
-
-    const onMove = (e) => {
-      const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -maxTilt;
-      const rotateY = ((x - centerX) / centerX) * maxTilt;
-
-      el.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
-      el.style.transition = 'transform 0.1s ease-out';
-
-      // Inner glow shift
-      const glowX = (x / rect.width) * 100;
-      const glowY = (y / rect.height) * 100;
-      el.style.background = `radial-gradient(circle at ${glowX}% ${glowY}%, rgba(108,99,255,${glowStrength}) 0%, transparent 60%), var(--bg-surface)`;
+    const element = ref.current;
+    if (!element) return;
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const original = { transform: element.style.transform, willChange: element.style.willChange };
+    let frame;
+    let bounds;
+    const restore = () => {
+      cancelAnimationFrame(frame);
+      if (!bounds) return;
+      element.style.transform = original.transform;
+      element.style.willChange = original.willChange;
+      bounds = null;
     };
-
-    const onLeave = () => {
-      el.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      el.style.transition = 'transform 0.5s cubic-bezier(.25,.46,.45,.94), background 0.5s ease';
-      el.style.background = 'var(--bg-surface)';
+    const allowed = () => finePointer.matches && !reducedMotion.matches;
+    const enter = event => {
+      if (!allowed() || event.pointerType === 'touch') return;
+      bounds = element.getBoundingClientRect();
+      element.style.willChange = 'transform';
     };
-
-    el.addEventListener('mousemove', onMove, { passive: true });
-    el.addEventListener('mouseleave', onLeave);
-
+    const move = event => {
+      if (!allowed() || event.pointerType === 'touch') return;
+      // Scrolling invalidates the cached rectangle even when the pointer never leaves the card.
+      if (!bounds) { bounds = element.getBoundingClientRect(); element.style.willChange = 'transform'; }
+      if (!bounds.width || !bounds.height) return;
+      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        element.style.transform = `perspective(1000px) rotateX(${(0.5 - y) * maxTilt * 2}deg) rotateY(${(x - 0.5) * maxTilt * 2}deg)`;
+      });
+    };
+    element.addEventListener('pointerenter', enter);
+    element.addEventListener('pointermove', move, { passive: true });
+    element.addEventListener('pointerleave', restore);
+    finePointer.addEventListener('change', restore);
+    reducedMotion.addEventListener('change', restore);
+    window.addEventListener('scroll', restore, { passive: true });
+    window.addEventListener('resize', restore);
     return () => {
-      el.removeEventListener('mousemove', onMove);
-      el.removeEventListener('mouseleave', onLeave);
+      restore();
+      element.removeEventListener('pointerenter', enter);
+      element.removeEventListener('pointermove', move);
+      element.removeEventListener('pointerleave', restore);
+      finePointer.removeEventListener('change', restore);
+      reducedMotion.removeEventListener('change', restore);
+      window.removeEventListener('scroll', restore);
+      window.removeEventListener('resize', restore);
     };
-  }, [maxTilt, glowStrength]);
-
+  }, [maxTilt]);
   return ref;
 }

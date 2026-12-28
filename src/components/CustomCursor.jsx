@@ -19,7 +19,7 @@ export default function CustomCursor() {
     setIsTouch(isTouchDevice);
   }, []);
 
-  const animate = useCallback(() => {
+  const animate = useCallback(function animateFrame() {
     // Dot follows immediately
     pos.current.x += (mouse.current.x - pos.current.x) * 0.35;
     pos.current.y += (mouse.current.y - pos.current.y) * 0.35;
@@ -35,7 +35,7 @@ export default function CustomCursor() {
       ringRef.current.style.transform = `translate(${ringPos.current.x}px, ${ringPos.current.y}px) translate(-50%, -50%)`;
     }
 
-    rafId.current = requestAnimationFrame(animate);
+    rafId.current = requestAnimationFrame(animateFrame);
   }, []);
 
   useEffect(() => {
