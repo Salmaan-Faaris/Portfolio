@@ -323,6 +323,15 @@ h1, h2, h3 { font-family: 'Outfit', sans-serif; line-height: 1.18; }
 .contact-form textarea { resize: vertical; min-height: 120px; }
 .contact-form .btn-primary { width: 100%; margin-top: 18px; }
 .contact-form > small { color: var(--text-muted); font-size: .72rem; display: block; text-align: center; margin-top: 14px; }
+.contact-form .contact-honeypot { display: none; }
+.contact-form .btn-primary:disabled { cursor: wait; opacity: .65; transform: none; }
+.contact-form input:disabled, .contact-form textarea:disabled { opacity: .75; }
+.contact-feedback { font-size: .8rem; line-height: 1.6; overflow-wrap: anywhere; }
+.contact-feedback:not(:empty) { margin-top: 14px; }
+.contact-feedback.success { color: var(--color-primary); }
+.contact-feedback.error, .contact-feedback.pending { color: var(--text-primary); }
+.contact-form > small a { text-decoration: underline; text-underline-offset: 3px; }
+
 .footer { padding-block: 30px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .footer p, .footer > a:last-child { font-size: .75rem; color: var(--text-muted); }
 .footer p a { color: var(--color-primary); margin-left: 7px; }
