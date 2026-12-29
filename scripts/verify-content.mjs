@@ -23,6 +23,7 @@ for (const p of projects) {
   for (const metric of p.metrics) assert(metric.label && typeof metric.value === 'string', 'Metrics must have explicit display values and units');
   for (const href of [p.githubLink, p.demoLink].filter(Boolean)) assert(new URL(href).protocol === 'https:', `Expected HTTPS: ${href}`);
   for (const image of p.images || []) await verifyAsset(image);
+  if (p.coverImage) await verifyAsset(p.coverImage);
   for (const asset of Object.values(p.previewAssets || {})) await verifyAsset(asset);
   for (const crop of p.imageCrops || []) {
     assert(crop.x >= 0 && crop.y >= 0 && crop.width > 0 && crop.height > 0, 'Screenshot crops must be positive');
