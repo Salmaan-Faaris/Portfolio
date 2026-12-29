@@ -53,7 +53,8 @@
         "kind": "Technical reference"
       }
     ],
-    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation."
+    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation.",
+    "coverImage": "/covers/medical-asr.svg"
   },
   {
     "id": 11,
@@ -108,7 +109,8 @@
         "kind": "Dataset reference"
       }
     ],
-    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation."
+    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation.",
+    "coverImage": "/covers/bias-detection.svg"
   },
   {
     "id": 13,
@@ -156,7 +158,8 @@
         "kind": "My project"
       }
     ],
-    "sourceNote": ""
+    "sourceNote": "",
+    "coverImage": "/covers/url-shortener.svg"
   },
   {
     "id": 14,
@@ -204,7 +207,8 @@
         "kind": "Technical reference"
       }
     ],
-    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation."
+    "sourceNote": "No matching public source repository was found in my GitHub profile. The links below are technical references, not my implementation.",
+    "coverImage": "/covers/home-server.svg"
   },
   {
     "id": 1,
@@ -247,7 +251,8 @@
         "kind": "Framework reference"
       }
     ],
-    "sourceNote": ""
+    "sourceNote": "",
+    "coverImage": "/covers/microplastics.svg"
   },
   {
     "id": 10,

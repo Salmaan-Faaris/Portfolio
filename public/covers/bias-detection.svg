@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x2="720" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#21182F"/><stop offset="1" stop-color="#131A32"/></linearGradient>
+    <linearGradient id="chip" x1="283" y1="81" x2="439" y2="259" gradientUnits="userSpaceOnUse"><stop stop-color="#62508C"/><stop offset="1" stop-color="#292F55"/></linearGradient>
+    <linearGradient id="edge" x1="283" y1="81" x2="439" y2="259" gradientUnits="userSpaceOnUse"><stop stop-color="#D8B3FF"/><stop offset="1" stop-color="#8DABF5"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#C28AFF" stop-opacity=".2"/><stop offset="1" stop-color="#C28AFF" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="190%"><feDropShadow dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="720" height="360" fill="url(#bg)"/><ellipse cx="360" cy="177" rx="250" ry="175" fill="url(#halo)"/>
+  <path d="M81 274L280 80H469L638 255M95 92L265 262H452L625 96" stroke="#BAA0E4" stroke-opacity=".06" stroke-width="2"/>
+  <path d="M235 127H259V151H281M440 199H467V229H488" stroke="#BCA0E3" stroke-opacity=".65" stroke-width="2" stroke-dasharray="4 6"/>
+  <g filter="url(#shadow)">
+    <path d="M139 84H222C231 84 238 91 238 100V143C238 152 231 159 222 159H182L159 179V159H139C130 159 123 152 123 143V100C123 91 130 84 139 84Z" fill="#382C4F" stroke="#D4ABEE" stroke-opacity=".5"/>
+    <path d="M145 110H214M145 124H198M145 138H206" stroke="#D5B5E8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M504 198H582C591 198 598 205 598 214V257C598 266 591 273 582 273H548L526 291V273H504C495 273 488 266 488 257V214C488 205 495 198 504 198Z" fill="#263751" stroke="#9EB6ED" stroke-opacity=".5"/>
+    <path d="M509 223H575M509 237H558M509 251H566" stroke="#A8C8F4" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <rect x="282" y="85" width="158" height="174" rx="23" fill="url(#chip)" stroke="url(#edge)" stroke-width="2"/>
+    <rect x="294" y="97" width="134" height="150" rx="15" stroke="#E4CAFF" stroke-opacity=".13"/>
+    <path d="M361 128V212M326 212H396M317 148H405M323 148L306 180H340L323 148ZM399 148L382 180H416L399 148Z" stroke="#E4C7FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M306 180C306 189 340 189 340 180M382 180C382 189 416 189 416 180" stroke="#A7C8FA" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="361" cy="146" r="6" fill="#F0D8FF"/>
+  </g>
+  <path d="M311 71V84M335 71V84M360 71V84M385 71V84M411 71V84M311 260V273M335 260V273M360 260V273M385 260V273M411 260V273M268 116H281M268 141H281M268 166H281M268 191H281M268 226H281M441 116H454M441 141H454M441 166H454M441 191H454M441 226H454" stroke="#B9A1DE" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <circle cx="176" cy="265" r="4" fill="#C3A3E7" opacity=".45"/><circle cx="540" cy="109" r="3" fill="#A7BAEB" opacity=".55"/>
+</svg>
