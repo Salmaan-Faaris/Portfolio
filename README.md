@@ -16,6 +16,7 @@ npm run dev -- --host 127.0.0.1 --port 4173
 ```sh
 npm run lint
 npm run check:content
+npm run test:contact
 npm run build
 ```
 
@@ -31,7 +32,7 @@ npm run build
 - [Application](src/App.jsx): section ordering and persisted theme preference.
 - [Styles](src/index.css): responsive layouts, theme tokens, and reduced-motion support.
 
-Project details use a native modal dialog with keyboard dismissal and focus restoration. Email composition uses the visitor's mail application; no message is sent by this website. No backend, API credentials, or form delivery service is configured.
+Project details use a native modal dialog with keyboard dismissal and focus restoration. The contact form submits messages through FormSubmit without opening an email application. See the contact delivery setup below.
 
 ## Editing guidelines
 
@@ -80,3 +81,13 @@ The pure game reducer and target-placement helpers live in [sparkGame.js](src/li
 MediConnect uses the original doctor illustration and geometric logo from the owner's local Medi project, matching the supplied visual reference. Copied assets are self-contained under `public/Images`, with a responsive preview in the project tile and details. Resume labels use plain English spelling without accents.
 
 The game right panel is limited to score, timer, playfield, start/replay/end controls, and a compact final score. Instructions and personal-best information remain on the left. Technical accessibility instructions remain screen-reader-only.
+
+## Contact delivery setup
+
+The contact form posts JSON to `https://formsubmit.co/ajax/` using the recipient in `src/data/profile.js`. Name and message are required; subject is optional and defaults to Portfolio enquiry. No API secret or SMTP password belongs in the frontend. Messages are processed by the external FormSubmit service.
+
+**One-time activation is required.** Submit one test from the preview/production website, open the FormSubmit activation email sent to `salmanfaris.n@gmail.com` (check Spam), and confirm the address. The service holds submissions until activation. If changing the recipient later, activate the new address too. See [FormSubmit activation help](https://formsubmit.co/help) and [AJAX documentation](https://formsubmit.co/ajax-documentation).
+
+After deploying, submit a uniquely named test from the production domain and verify it arrives in the inbox with the name, subject, and complete message. Local automated checks mock the delivery endpoint: they do not send emails and do not prove inbox delivery. The UI says submitted only after the service accepts the request; it cannot verify inbox placement. If the service explicitly reports pending activation, the UI preserves the message and explains the fallback.
+
+The form includes a honeypot, length/whitespace validation, a 30-second timeout, and duplicate-submit protection. Errors retain the entered fields for retry and never display a successful submission. A timeout is treated as unconfirmed (not as a definite failure), since the service may deliver before returning its response; the form retains the draft and asks visitors to wait before resending. Visitors who want a reply should include their email address in the message. The direct email link/copy control remains available if delivery is unavailable.
