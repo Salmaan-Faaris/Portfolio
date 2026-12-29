@@ -51,7 +51,7 @@ export default function Contact() {
       <div className="contact-honeypot" aria-hidden="true"><label htmlFor="contact-website">Leave this field empty</label><input id="contact-website" name="_honey" type="text" tabIndex={-1} autoComplete="off" /></div>
       <button className="btn-primary" type="submit" disabled={delivery.status === 'sending'}><FiSend /> {delivery.status === 'sending' ? 'Sending...' : 'Send message'}</button>
       <div className={`contact-feedback ${delivery.status}`} role={delivery.status === 'error' ? 'alert' : 'status'} aria-atomic="true">{delivery.message}</div>
-      <small>Want a reply? Include your email address in your message.<br />Delivered via <a href="https://formsubmit.co/" target="_blank" rel="noreferrer">FormSubmit</a>.</small>
+      <small>Want a reply? Include your email address in your message.</small>
     </form>
   </section>;
 }
